@@ -49,24 +49,32 @@ main :: proc() {
 }
 
 tick_up :: proc(a: int) -> int {
+	c: int
 	for i in 0 ..< a {
 		the_value += 1
 		the_value = the_value % 100
+		if the_value == 0 {
+			c += 1
+		}
 	}
 
 	fmt.println("---", the_value)
-	if the_value == 0 {return 1} else {return 0}
+	return c
 }
 
 tick_down :: proc(a: int) -> int {
+	c: int
 	for i in 0 ..< a {
 		the_value -= 1
 		if the_value == -1 {
 			the_value = 99
 		}
+
+		if the_value == 0 {
+			c += 1
+		}
 	}
 
 	fmt.println("---", the_value)
-
-	if the_value == 0 {return 1} else {return 0}
+	return c
 }
