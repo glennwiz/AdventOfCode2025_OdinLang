@@ -5,9 +5,10 @@ import "core:os"
 import "core:strconv"
 import "core:strings"
 
+the_value: int = 50
 main :: proc() {
 
-	data, isOk := os.read_entire_file("d_data.txt")
+	data, isOk := os.read_entire_file("data.txt")
 	defer delete(data)
 	fmt.println(data)
 	strs := string(data)
@@ -27,42 +28,45 @@ main :: proc() {
 		append(&ints, strconv.atoi(num_str))
 	}
 
-	for i in 0 ..< 1000 {
-		//val := i % 100
-		//fmt.println("--------", val)
 
-	}
-
-	for i := 999; i >= 0; i -= 1 {
-		//val := i % 100
-		//fmt.println("--------", val)
-	}
-
-
-	the_value: int = 50
 	the_score := 0
 	for s in split {
 		if s == "" do continue
 		dir := s[0]
 		steps := strconv.atoi(s[1:])
 		if dir == 'L' {
-			the_value = (the_value - steps)
-			fmt.println(the_value)
-			l := the_value % 100
-			fmt.println(s, "-----", l)
+			r := tick_down(steps)
+			the_score += r
 		}
 		if dir == 'R' {
-			the_value = (the_value + steps) % 100
-			fmt.println(s, "-----", the_value)
-
-
+			r := tick_up(steps)
+			the_score += r
 		}
 	}
 
 
-	fmt.println(ints)
+	fmt.println(the_score)
+}
 
-	x := -18
-	xx := x % 100
-	fmt.println(xx)
+tick_up :: proc(a: int) -> int {
+	for i in 0 ..< a {
+		the_value += 1
+		the_value = the_value % 100
+	}
+
+	fmt.println("---", the_value)
+	if the_value == 0 {return 1} else {return 0}
+}
+
+tick_down :: proc(a: int) -> int {
+	for i in 0 ..< a {
+		the_value -= 1
+		if the_value == -1 {
+			the_value = 99
+		}
+	}
+
+	fmt.println("---", the_value)
+
+	if the_value == 0 {return 1} else {return 0}
 }
