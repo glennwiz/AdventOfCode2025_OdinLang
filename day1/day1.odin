@@ -1,0 +1,3 @@
+package gnipahellir
+
+main :: proc() {}
