@@ -28,8 +28,14 @@ main :: proc() {
 	}
 
 	for i in 0 ..< 1000 {
-		val := i % 100
-		fmt.println("--------", val)
+		//val := i % 100
+		//fmt.println("--------", val)
+
+	}
+
+	for i := 999; i >= 0; i -= 1 {
+		//val := i % 100
+		//fmt.println("--------", val)
 	}
 
 
@@ -40,8 +46,10 @@ main :: proc() {
 		dir := s[0]
 		steps := strconv.atoi(s[1:])
 		if dir == 'L' {
-			the_value = (the_value - steps) % 100
-			fmt.println(s, "-----", the_value)
+			the_value = (the_value - steps)
+			fmt.println(the_value)
+			l := the_value % 100
+			fmt.println(s, "-----", l)
 		}
 		if dir == 'R' {
 			the_value = (the_value + steps) % 100
@@ -53,4 +61,8 @@ main :: proc() {
 
 
 	fmt.println(ints)
+
+	x := -18
+	xx := x % 100
+	fmt.println(xx)
 }
